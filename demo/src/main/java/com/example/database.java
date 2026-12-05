@@ -12,6 +12,15 @@ public class database {
     public database() {
         try {
             conn = DriverManager.getConnection(url, user, password);
+            String sql = "CREATE TABLE IF NOT EXISTS Players (" +
+                    "id INT PRIMARY KEY IDENTITY(1,1)," +
+                    "name NVARCHAR(150) NOT NULL," +
+                    "live BIT NOT NULL," +
+                    "lastlevel INT NOT NULL" +
+                    ")";
+            try (var stmt = conn.createStatement()) {
+                stmt.execute(sql);
+            }
             System.out.println("Connected to the database.");
         } catch (SQLException e) {
             System.out.println("Error connecting to the database: " + e.getMessage());
