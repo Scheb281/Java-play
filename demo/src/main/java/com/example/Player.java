@@ -2,8 +2,7 @@ package com.example;
 
 import java.util.Scanner;
 
-public class Player{
-
+public class Player {
     public String name;
     public int maxHp = 100;
     public int hp = this.maxHp;
@@ -15,7 +14,8 @@ public class Player{
     public int smallPotions = 1;
     public int largePotions;
     public String className;
-
+    private static final database db = new database();
+    
     private static Scanner input = new Scanner(System.in, "UTF-8");
     
     public Player(){
@@ -27,6 +27,7 @@ public class Player{
         if (this.name.isEmpty()) {
             this.name = "Путник";
         }
+        db.AddUser(this.name, true, 1);
     }
 
     public int calculateDamage(int attack, int defense) {

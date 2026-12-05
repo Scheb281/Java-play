@@ -1,1 +1,13 @@
 .vscode/
+
+target/
+
+*.class
+*.jar
+*.war
+*.ear
+*.logs
+hs_err_pid*
+
+Thumbs.db
+.DS_Store

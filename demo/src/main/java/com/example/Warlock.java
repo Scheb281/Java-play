@@ -1,6 +1,7 @@
 package com.example;
 
 public class Warlock extends Player{
+
     public Warlock(){
         super();
         this.maxHp = 70;

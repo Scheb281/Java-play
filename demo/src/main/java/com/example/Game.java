@@ -8,6 +8,7 @@ public class Game{
     public static boolean finished;
     private static Player player;
     private static final String[] locations = {"Лес", "Пещера", "Руины"};
+    private static final database db = new database();
 
     private static Scanner input = new Scanner(System.in, "UTF-8");
     private static final Random random = new Random();
@@ -87,6 +88,7 @@ public class Game{
         }
     }
     static boolean checkGameOver() {
+        db.UpdateUser(player.name, player.level);
         return player.hp <= 0;
     }
     
@@ -98,6 +100,9 @@ public class Game{
         if (fight("Повелитель Тьмы", 300, 25, 5, true)) {
             finished = true;
             System.out.println("\nПоздравляем! Повелитель Тьмы повержен. Игра завершена.");
+            db.UpdateUser(player.name, player.level);
+            System.out.println("\nРейтинг игроков:");
+            db.GetRating();
         }
     }
     static void startGame(){
